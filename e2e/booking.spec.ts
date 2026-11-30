@@ -1,0 +1,52 @@
+import { expect, test } from "@playwright/test";
+
+function tomorrow(): string {
+  const date = new Date();
+  date.setDate(date.getDate() + 1);
+  return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
+}
+
+test("клиент записывается, владелец видит запись", async ({ page }) => {
+  await page.goto("/studio-pwa/s/demo-detailing/");
+  await expect(page.getByRole("heading", { name: "Гараж 69" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Запись в студию" })).toBeVisible();
+
+  await page.getByRole("link", { name: /Записаться/ }).first().click();
+  await expect(page.getByRole("heading", { name: "Запись в студию" })).toBeVisible();
+
+  await page.locator('input[type="date"]').fill(tomorrow());
+  const slot = page.locator(".slot:not([disabled])").first();
+  await expect(slot).toBeVisible();
+  await slot.click();
+
+  await page.locator('label:has-text("Имя") input').fill("Иван");
+  await page.locator('label:has-text("Телефон") input').fill("+7 900 123-45-67");
+  await page.locator('label:has-text("Автомобиль") input').fill("Kia Rio, 2020");
+  await page.getByRole("button", { name: "Подтвердить запись" }).click();
+
+  await expect(page.getByRole("heading", { name: "Запись подтверждена" })).toBeVisible();
+  await expect(page.getByText(/Номер записи/)).toBeVisible();
+
+  await page.getByRole("link", { name: /Кабинет/ }).click();
+  await page.locator('label:has-text("Email") input').fill("owner@garage69.example");
+  await page.locator('label:has-text("Пароль") input').fill("demo1234");
+  await page.getByRole("button", { name: "Войти" }).click();
+  await page.getByRole("button", { name: "Неделя" }).click();
+  await expect(page.getByText(/Kia Rio, 2020/)).toBeVisible();
+});
+
+test("мобильная версия не перекрывает контент и уважает reduced motion", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/studio-pwa/s/demo-detailing/");
+  const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+  expect(overflow).toBeLessThanOrEqual(1);
+
+  const nav = page.locator(".bottom-nav");
+  await expect(nav).toBeVisible();
+  const blur = await nav.evaluate((element) => getComputedStyle(element).backdropFilter);
+  expect(blur).toContain("blur");
+
+  await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+  const lastVisible = await page.locator("section.assistant").isVisible();
+  expect(lastVisible).toBe(true);
+});

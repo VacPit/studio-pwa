@@ -1,0 +1,46 @@
+{
+  "slug": "demo-detailing",
+  "status": "sample",
+  "name": "Гараж 69",
+  "tagline": "Детейлинг и защита кузова",
+  "description": "Мойка, полировка и керамика с честными ценами и записью без звонка.",
+  "theme": "detailing",
+  "address": "Москва, ул. Поликарпова, 27",
+  "phone": "+7 495 150-90-03",
+  "email": "hello@garage69.example",
+  "mapUrl": "",
+  "timezone": "Europe/Moscow",
+  "workingHours": [
+    { "day": 1, "open": "10:00", "close": "20:00" },
+    { "day": 2, "open": "10:00", "close": "20:00" },
+    { "day": 3, "open": "10:00", "close": "20:00" },
+    { "day": 4, "open": "10:00", "close": "20:00" },
+    { "day": 5, "open": "10:00", "close": "21:00" },
+    { "day": 6, "open": "10:00", "close": "21:00" },
+    { "day": 0, "open": "11:00", "close": "18:00" }
+  ],
+  "boxes": 2,
+  "prepMinutes": 30,
+  "cancellationHours": 12,
+  "heroPhoto": "hero.svg",
+  "logo": "logo.svg",
+  "infoCards": [
+    { "title": "Цена до звонка", "text": "Все услуги и ориентир по стоимости видны на сайте." },
+    { "title": "Один бокс — одна машина", "text": "Время между машинами заложено в расписание." },
+    { "title": "Напомним за сутки", "text": "Добавьте запись в календарь или включите уведомление." }
+  ],
+  "services": [
+    { "id": "wash", "name": "3-фазная мойка", "description": "Кузов, колёса, влажная уборка салона", "price": 3500, "durationMinutes": 90 },
+    { "id": "detailing-wash", "name": "Детейлинг-мойка", "description": "Глубокая чистка, арки, защита кузова", "price": 4999, "durationMinutes": 150 },
+    { "id": "polish", "name": "Полировка ЛКП", "description": "Удаление царапин, восстановление блеска", "price": 10000, "durationMinutes": 240 },
+    { "id": "ceramic", "name": "Керамическое покрытие", "description": "Защита на 12–18 месяцев", "price": 15000, "durationMinutes": 480 },
+    { "id": "interior", "name": "Химчистка салона", "description": "Сиденья, ковры, потолок, запахи", "price": 7000, "durationMinutes": 240 }
+  ],
+  "gallery": [
+    { "id": "g1", "photo": "g1.svg", "caption": "Полировка чёрного кузова" },
+    { "id": "g2", "photo": "g2.svg", "caption": "Химчистка салона" },
+    { "id": "g3", "photo": "g3.svg", "caption": "Керамика и защита колёс" }
+  ],
+  "owner": { "email": "owner@garage69.example", "password": "demo1234" },
+  "assistantEndpoint": ""
+}

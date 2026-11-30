@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" role="img" aria-label="Керамика и колёса">
+  <defs><linearGradient id="c" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#101827"/><stop offset="1" stop-color="#05070c"/></linearGradient></defs>
+  <rect width="600" height="600" fill="url(#c)"/>
+  <circle cx="300" cy="310" r="170" fill="#0a0e15" stroke="#2c3a50" stroke-width="20"/>
+  <circle cx="300" cy="310" r="100" fill="#141c29" stroke="#4690FF" stroke-width="8"/>
+  <circle cx="300" cy="310" r="34" fill="#4690FF" fill-opacity=".5"/>
+  <path d="M300 140 V480 M130 310 H470 M180 190 L420 430 M420 190 L180 430" stroke="#3a4a63" stroke-width="10"/>
+  <path d="M60 520 H540" stroke="#4690FF" stroke-opacity=".4" stroke-width="6"/>
+</svg>

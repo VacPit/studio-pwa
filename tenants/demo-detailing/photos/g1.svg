@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" role="img" aria-label="Полировка кузова">
+  <defs><linearGradient id="a" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#111a28"/><stop offset="1" stop-color="#060910"/></linearGradient></defs>
+  <rect width="600" height="600" fill="url(#a)"/>
+  <path d="M60 400 L140 310 Q190 280 280 270 L420 285 Q490 310 530 370 L560 400 V470 H60 Z" fill="#1b2433"/>
+  <path d="M120 370 Q200 320 320 330" stroke="#4690FF" stroke-width="12" fill="none" stroke-linecap="round"/>
+  <path d="M380 360 Q440 370 500 400" stroke="#F5F7FB" stroke-opacity=".35" stroke-width="6" fill="none"/>
+  <circle cx="180" cy="470" r="46" fill="#080b11" stroke="#2b3a52" stroke-width="8"/>
+  <circle cx="440" cy="470" r="46" fill="#080b11" stroke="#2b3a52" stroke-width="8"/>
+</svg>

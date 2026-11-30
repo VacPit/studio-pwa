@@ -1,0 +1,8 @@
+node_modules/
+dist/
+src/generated/
+public/tenants/
+playwright-report/
+test-results/
+*.log
+.DS_Store
