@@ -11,6 +11,29 @@ test("клиент записывается, владелец видит зап�
   await expect(page.getByRole("heading", { name: "Гараж 69" })).toBeVisible();
   await expect(page.getByRole("heading", { name: "Запись в студию" })).toBeVisible();
 
+  const hero = await page.evaluate(() => {
+    const media = document.querySelector(".hero-media");
+    const content = document.querySelector(".hero-content");
+    const cta = document.querySelector(".glass-cta");
+    if (!media || !content || !cta) return null;
+    const mediaRect = media.getBoundingClientRect();
+    const contentRect = content.getBoundingClientRect();
+    const ctaRect = cta.getBoundingClientRect();
+    const navRect = document.querySelector(".bottom-nav")!.getBoundingClientRect();
+    return {
+      contentInside: contentRect.top >= mediaRect.top && contentRect.bottom <= mediaRect.bottom + 1,
+      ctaInside: ctaRect.top >= mediaRect.top && ctaRect.bottom <= mediaRect.bottom + 1,
+      ctaOnScreen: ctaRect.top >= 0 && ctaRect.bottom <= window.innerHeight,
+      ctaClearOfNav: ctaRect.bottom <= navRect.top,
+      heroHeight: Math.round(mediaRect.height),
+    };
+  });
+  expect(hero).not.toBeNull();
+  expect(hero!.contentInside).toBe(true);
+  expect(hero!.ctaInside).toBe(true);
+  expect(hero!.ctaOnScreen).toBe(true);
+  expect(hero!.ctaClearOfNav).toBe(true);
+
   await page.evaluate(async () => {
     for (let y = 0; y < document.body.scrollHeight; y += window.innerHeight) {
       window.scrollTo(0, y);
@@ -58,12 +81,16 @@ test("мобильная версия не перекрывает контент
   await expect(nav).toBeVisible();
   const glass = await page.evaluate(() => {
     const pane = document.querySelector(".nav-glass");
+    if (!pane) return { blur: "", background: "" };
+    const style = getComputedStyle(pane);
     return {
-      blur: pane ? getComputedStyle(pane).backdropFilter : "",
-      canvas: Boolean(document.querySelector("canvas")),
+      blur: style.backdropFilter || style.webkitBackdropFilter || "",
+      background: style.backgroundColor,
     };
   });
-  expect(glass.blur.includes("blur") || glass.canvas).toBe(true);
+  expect(glass.blur).toContain("blur");
+  expect(glass.background).not.toBe("rgba(0, 0, 0, 0)");
+  expect(await page.evaluate(() => document.querySelectorAll("canvas").length)).toBe(0);
 
   await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
   const lastVisible = await page.locator("section.assistant").isVisible();

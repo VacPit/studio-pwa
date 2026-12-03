@@ -36,6 +36,26 @@ await check("вторая студия открывается отдельно",
   await second.close();
 });
 
+await check("заголовок и кнопка записи лежат на hero-фото", async () => {
+  const hero = await page.evaluate(() => {
+    const media = document.querySelector(".hero-media");
+    const content = document.querySelector(".hero-content");
+    const cta = document.querySelector(".glass-cta");
+    if (!media || !content || !cta) return null;
+    const mediaRect = media.getBoundingClientRect();
+    const contentRect = content.getBoundingClientRect();
+    const ctaRect = cta.getBoundingClientRect();
+    const navRect = document.querySelector(".bottom-nav")!.getBoundingClientRect();
+    return {
+      contentInside: contentRect.top >= mediaRect.top && contentRect.bottom <= mediaRect.bottom + 1,
+      ctaInside: ctaRect.top >= mediaRect.top && ctaRect.bottom <= mediaRect.bottom + 1,
+      ctaClearOfNav: ctaRect.bottom <= navRect.top,
+    };
+  });
+  if (!hero) throw new Error("hero не найден");
+  if (!hero.contentInside || !hero.ctaInside || !hero.ctaClearOfNav) throw new Error(JSON.stringify(hero));
+});
+
 await check("нет горизонтального скролла ( desktop )", async () => {
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
   if (overflow > 1) throw new Error(`overflow=${overflow}`);
@@ -97,12 +117,16 @@ await check("iPhone/WebKit: заголовок и стеклянная нави�
   await mobilePage.waitForTimeout(2500);
   const glass = await mobilePage.evaluate(() => {
     const pane = document.querySelector(".nav-glass");
+    if (!pane) return { blur: "", background: "" };
+    const style = getComputedStyle(pane);
     return {
-      blur: pane ? getComputedStyle(pane).webkitBackdropFilter || getComputedStyle(pane).backdropFilter : "",
-      canvas: Boolean(document.querySelector("canvas")),
+      blur: style.webkitBackdropFilter || style.backdropFilter,
+      background: style.backgroundColor,
     };
   });
-  if (!glass.blur.includes("blur") && !glass.canvas) throw new Error(`glass=${JSON.stringify(glass)}`);
+  if (glass.blur && !glass.blur.includes("blur")) throw new Error(`glass=${JSON.stringify(glass)}`);
+  if (!glass.blur) throw new Error(`glass=${JSON.stringify(glass)}`);
+  if (glass.background === "rgba(0, 0, 0, 0)") throw new Error(`glass=${JSON.stringify(glass)}`);
   const overflow = await mobilePage.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
   if (overflow > 1) throw new Error(`overflow=${overflow}`);
 });
