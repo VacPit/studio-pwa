@@ -1,0 +1,121 @@
+{
+  "slug": "demo-autoservice",
+  "status": "sample",
+  "name": "Автосервис Драйв",
+  "tagline": "Ремонт и техобслуживание",
+  "description": "Диагностика, ТО и ремонт с записью онлайн без звонка.",
+  "theme": "autoservice",
+  "address": "Москва, ул. Складочная, 1",
+  "phone": "+7 495 120-45-67",
+  "email": "hello@drive.example",
+  "mapUrl": "",
+  "timezone": "Europe/Moscow",
+  "workingHours": [
+    {
+      "day": 1,
+      "open": "10:00",
+      "close": "20:00"
+    },
+    {
+      "day": 2,
+      "open": "10:00",
+      "close": "20:00"
+    },
+    {
+      "day": 3,
+      "open": "10:00",
+      "close": "20:00"
+    },
+    {
+      "day": 4,
+      "open": "10:00",
+      "close": "20:00"
+    },
+    {
+      "day": 5,
+      "open": "10:00",
+      "close": "21:00"
+    },
+    {
+      "day": 6,
+      "open": "10:00",
+      "close": "21:00"
+    },
+    {
+      "day": 0,
+      "open": "11:00",
+      "close": "18:00"
+    }
+  ],
+  "boxes": 2,
+  "prepMinutes": 30,
+  "cancellationHours": 12,
+  "heroPhoto": "hero.svg",
+  "logo": "logo.svg",
+  "infoCards": [
+    {
+      "title": "Цена до работ",
+      "text": "Стоимость и сроки согласуем до начала."
+    },
+    {
+      "title": "Свой бокс",
+      "text": "Машина занимает бокс на всё время работ."
+    },
+    {
+      "title": "Запись онлайн",
+      "text": "Свободное время видно сразу."
+    }
+  ],
+  "services": [
+    {
+      "id": "diagnostics",
+      "name": "Диагностика",
+      "description": "Сканер, ошибки, рекомендации",
+      "price": 1500,
+      "durationMinutes": 60
+    },
+    {
+      "id": "oil",
+      "name": "Замена масла",
+      "description": "Масло, фильтр, проверка уровней",
+      "price": 4500,
+      "durationMinutes": 90
+    },
+    {
+      "id": "brakes",
+      "name": "Тормозные колодки",
+      "description": "Передняя ось, проверка дисков",
+      "price": 6500,
+      "durationMinutes": 120
+    },
+    {
+      "id": "suspension",
+      "name": "Диагностика подвески",
+      "description": "Осмотр на подъёмнике",
+      "price": 2500,
+      "durationMinutes": 90
+    }
+  ],
+  "gallery": [
+    {
+      "id": "g1",
+      "photo": "g1.svg",
+      "caption": "Диагностика на подъёмнике"
+    },
+    {
+      "id": "g2",
+      "photo": "g2.svg",
+      "caption": "Замена масла"
+    },
+    {
+      "id": "g3",
+      "photo": "g3.svg",
+      "caption": "Тормозная система"
+    }
+  ],
+  "owner": {
+    "email": "owner@drive.example",
+    "password": "demo1234"
+  },
+  "assistantEndpoint": ""
+}

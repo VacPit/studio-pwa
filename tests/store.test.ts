@@ -52,6 +52,20 @@ describe("записи", () => {
     expect(readBookings("demo-detailing")).toHaveLength(2);
   });
 
+  it("не смешивает записи разных студий", () => {
+    const detailing = createBooking("demo-detailing", input);
+    const autoservice = createBooking("demo-autoservice", {
+      ...input,
+      requestId: "req_auto",
+      serviceId: "diagnostics",
+    });
+    expect(detailing.error).toBeUndefined();
+    expect(autoservice.error).toBeUndefined();
+    expect(readBookings("demo-detailing")).toHaveLength(1);
+    expect(readBookings("demo-autoservice")).toHaveLength(1);
+    expect(readBookings("demo-autoservice")[0].id).not.toBe(detailing.booking!.id);
+  });
+
   it("после отмены время снова свободно", () => {
     const created = createBooking("demo-detailing", input);
     cancelBooking("demo-detailing", created.booking!.id);
