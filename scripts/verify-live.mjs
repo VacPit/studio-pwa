@@ -45,7 +45,7 @@ await check("заголовок и кнопка записи лежат на her
     const mediaRect = media.getBoundingClientRect();
     const contentRect = content.getBoundingClientRect();
     const ctaRect = cta.getBoundingClientRect();
-    const navRect = document.querySelector(".bottom-nav")!.getBoundingClientRect();
+    const navRect = document.querySelector(".bottom-nav").getBoundingClientRect();
     return {
       contentInside: contentRect.top >= mediaRect.top && contentRect.bottom <= mediaRect.bottom + 1,
       ctaInside: ctaRect.top >= mediaRect.top && ctaRect.bottom <= mediaRect.bottom + 1,
