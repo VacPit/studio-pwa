@@ -5,7 +5,7 @@ import { format } from "date-fns";
 import { z } from "zod";
 import { useSearchParams } from "react-router-dom";
 import { useStudio } from "../context";
-import { getAvailableSlots, formatSlot, localDate } from "../lib/slots";
+import { getAvailableSlots, formatSlot, localDate, nextAvailableDate } from "../lib/slots";
 import { createBooking } from "../lib/store";
 import { downloadIcs, enableDayBeforeReminder } from "../lib/reminder";
 import type { Booking as BookingType } from "../lib/schema";
@@ -20,7 +20,12 @@ export function BookingPage() {
   const { studio, bookings, refetch } = useStudio();
   const [params] = useSearchParams();
   const [serviceId, setServiceId] = useState(params.get("service") ?? studio.services[0].id);
-  const [date, setDate] = useState(localDate(Date.now(), studio.timezone));
+  const service = studio.services.find((item) => item.id === serviceId) ?? studio.services[0];
+  const [date, setDate] = useState(
+    () =>
+      nextAvailableDate(studio, bookings, service, localDate(Date.now(), studio.timezone)) ??
+      localDate(Date.now(), studio.timezone),
+  );
   const [start, setStart] = useState<number | null>(null);
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
@@ -30,12 +35,10 @@ export function BookingPage() {
   const [done, setDone] = useState<BookingType | null>(null);
   const [reminder, setReminder] = useState("");
 
-  const service = studio.services.find((item) => item.id === serviceId) ?? studio.services[0];
   const slots = useMemo(
     () => getAvailableSlots(studio, bookings, service, date),
     [studio, bookings, service, date],
   );
-
   const mutation = useMutation<BookingType, Error>({
     mutationFn: async () => {
       const parsed = contactSchema.safeParse({ name, phone, car });
@@ -110,7 +113,21 @@ export function BookingPage() {
 
         <div className="panel">
           <h2>Свободное время</h2>
-          {slots.length === 0 && <p>В этот день работа нет. Выберите другую дату.</p>}
+          {slots.length === 0 && (
+            <div className="empty-day">
+              <p>На эту дату свободного времени нет.</p>
+              <button
+                type="button"
+                className="btn ghost"
+                onClick={() => {
+                  const next = nextAvailableDate(studio, bookings, service, date);
+                  if (next) setDate(next);
+                }}
+              >
+                Ближайшая свободная дата
+              </button>
+            </div>
+          )}
           <div className="slot-grid">
             {slots.map((slot) => (
               <button

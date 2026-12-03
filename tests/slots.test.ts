@@ -79,4 +79,11 @@ describe("расписание", () => {
     const result = nextAvailableDate(studio, [], studio.services[0], localDate(Date.now(), studio.timezone));
     expect(result).not.toBeNull();
   });
+
+  it("после закрытия предлагает следующий рабочий день", () => {
+    const now = Date.parse("2026-12-03T20:30:00+03:00");
+    const today = localDate(now, studio.timezone);
+    expect(today).toBe("2026-12-03");
+    expect(nextAvailableDate(studio, [], studio.services[0], today, now)).toBe("2026-12-04");
+  });
 });
