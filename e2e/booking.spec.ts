@@ -41,10 +41,16 @@ test("мобильная версия не перекрывает контент
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
   expect(overflow).toBeLessThanOrEqual(1);
 
-  const nav = page.locator(".bottom-nav");
+  const nav = page.locator(".nav-glass");
   await expect(nav).toBeVisible();
-  const blur = await nav.evaluate((element) => getComputedStyle(element).backdropFilter);
-  expect(blur).toContain("blur");
+  const glass = await page.evaluate(() => {
+    const pane = document.querySelector(".nav-glass");
+    return {
+      blur: pane ? getComputedStyle(pane).backdropFilter : "",
+      canvas: Boolean(document.querySelector("canvas")),
+    };
+  });
+  expect(glass.blur.includes("blur") || glass.canvas).toBe(true);
 
   await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
   const lastVisible = await page.locator("section.assistant").isVisible();

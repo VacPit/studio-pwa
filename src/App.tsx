@@ -3,6 +3,7 @@ import { CalendarCheck, House, SignOut, Sparkle } from "@phosphor-icons/react";
 import { useQuery } from "@tanstack/react-query";
 import { NavLink, Outlet, useParams } from "react-router-dom";
 import { StudioContext } from "./context";
+import { LiquidGlass } from "./components/LiquidGlass";
 import { assetUrl } from "./lib/config";
 import { readBookings, effectiveStudio } from "./lib/store";
 import { NotFound } from "./pages/NotFound";
@@ -53,6 +54,7 @@ export function App() {
   return (
     <StudioContext.Provider value={value}>
       <div className="app-shell">
+        <LiquidGlass />
         <header className="topbar">
           <NavLink to={`/s/${slug}`} className="brand">
             <img src={assetUrl(slug, studio.logo)} alt="" className="brand-logo" />
@@ -71,15 +73,18 @@ export function App() {
         </main>
 
         <nav className="bottom-nav" aria-label="Основная навигация">
-          <NavLink to={`/s/${slug}`} end className={({ isActive }) => (isActive ? "active" : "")}>
-            <House size={22} weight="duotone" /><span>Главная</span>
-          </NavLink>
-          <NavLink to={`/s/${slug}/services`} className={({ isActive }) => (isActive ? "active" : "")}>
-            <Sparkle size={22} weight="duotone" /><span>Услуги</span>
-          </NavLink>
-          <NavLink to={`/s/${slug}/my`} className={({ isActive }) => (isActive ? "active" : "")}>
-            <CalendarCheck size={22} weight="duotone" /><span>Моя запись</span>
-          </NavLink>
+          <div className="nav-glass" aria-hidden="true" />
+          <div className="nav-glass__inner">
+            <NavLink to={`/s/${slug}`} end className={({ isActive }) => (isActive ? "active" : "")}>
+              <House size={22} weight="duotone" /><span>Главная</span>
+            </NavLink>
+            <NavLink to={`/s/${slug}/services`} className={({ isActive }) => (isActive ? "active" : "")}>
+              <Sparkle size={22} weight="duotone" /><span>Услуги</span>
+            </NavLink>
+            <NavLink to={`/s/${slug}/my`} className={({ isActive }) => (isActive ? "active" : "")}>
+              <CalendarCheck size={22} weight="duotone" /><span>Моя запись</span>
+            </NavLink>
+          </div>
         </nav>
       </div>
     </StudioContext.Provider>

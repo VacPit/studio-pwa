@@ -13,6 +13,7 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "e2e": "playwright test",
+    "verify:live": "node scripts/verify-live.mjs",
     "tenant:new": "node scripts/tenant-new.mjs",
     "tenant:check": "node scripts/tenant-check.mjs",
     "tenant:list": "node scripts/tenant-list.mjs",
