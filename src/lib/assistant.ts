@@ -35,6 +35,7 @@ function localAnswer(studio: Studio, bookings: Booking[], question: string): str
       date = next;
       slots = getAvailableSlots(studio, bookings, target, date).filter((slot) => slot.available);
     }
+    if (!slots.length) return "Ближайших окон не нашёл — уточните у администратора.";
     return `Ближайшее окно для «${target.name}»: ${formatSlot(studio, slots[0].start)}. Цена ${target.price} ₽, длительность ${target.durationMinutes} мин.`;
   }
 
