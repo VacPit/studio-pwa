@@ -23,7 +23,7 @@ function useTenantManifest(slug: string, studioName: string): void {
 
     const apple = document.querySelector<HTMLLinkElement>('link[rel="apple-touch-icon"]') ?? document.createElement("link");
     apple.rel = "apple-touch-icon";
-    apple.href = assetUrl(slug, "photos/apple-touch-icon.png");
+    apple.href = assetUrl(slug, "apple-touch-icon.png");
     if (!apple.parentElement) document.head.appendChild(apple);
 
     document.title = `${studioName} — запись в студию`;

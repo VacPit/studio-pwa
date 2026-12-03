@@ -38,6 +38,13 @@ await check("PWA-манифест подключён", async () => {
   if (!href?.includes("/tenants/demo-detailing/manifest.webmanifest")) throw new Error(`href=${href}`);
 });
 
+await check("фото студии загружаются", async () => {
+  const broken = await page.evaluate(() =>
+    [...document.querySelectorAll("img")].filter((img) => !img.complete || img.naturalWidth === 0).map((img) => img.src),
+  );
+  if (broken.length) throw new Error(broken.join(", "));
+});
+
 await check("service worker зарегистрирован", async () => {
   await page.waitForTimeout(1500);
   const count = await page.evaluate(() => navigator.serviceWorker.getRegistrations().then((r) => r.length));
@@ -71,6 +78,7 @@ const mobilePage = await mobile.newPage({ viewport: { width: 390, height: 844 },
 await check("iPhone/WebKit: заголовок и стеклянная навигация", async () => {
   await mobilePage.goto(pageUrl, { waitUntil: "networkidle" });
   await mobilePage.getByRole("heading", { name: "Гараж 69" }).waitFor();
+  await mobilePage.waitForTimeout(2500);
   const glass = await mobilePage.evaluate(() => {
     const pane = document.querySelector(".nav-glass");
     return {

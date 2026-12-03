@@ -11,6 +11,19 @@ test("клиент записывается, владелец видит зап�
   await expect(page.getByRole("heading", { name: "Гараж 69" })).toBeVisible();
   await expect(page.getByRole("heading", { name: "Запись в студию" })).toBeVisible();
 
+  await page.evaluate(async () => {
+    for (let y = 0; y < document.body.scrollHeight; y += window.innerHeight) {
+      window.scrollTo(0, y);
+      await new Promise((resolve) => setTimeout(resolve, 120));
+    }
+    window.scrollTo(0, 0);
+  });
+  await page.waitForTimeout(300);
+  const broken = await page.evaluate(() =>
+    [...document.querySelectorAll("img")].filter((img) => !img.complete || img.naturalWidth === 0).map((img) => img.src),
+  );
+  expect(broken).toEqual([]);
+
   await page.getByRole("link", { name: /Записаться/ }).first().click();
   await expect(page.getByRole("heading", { name: "Запись в студию" })).toBeVisible();
 

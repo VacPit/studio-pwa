@@ -3,7 +3,7 @@ import generated from "../generated/index";
 
 export function assetUrl(slug: string, path: string): string {
   const base = import.meta.env.BASE_URL || "/";
-  return `${base.replace(/\/$/, "")}/tenants/${slug}/${path.replace(/^\.?\//, "")}`;
+  return `${base.replace(/\/$/, "")}/tenants/${slug}/photos/${path.replace(/^\.?\//, "")}`;
 }
 
 const files = generated as Record<string, unknown>;
